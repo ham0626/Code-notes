@@ -5,10 +5,10 @@ int timer,gro,top;
 int head[205];
 int dfn[205],low[205],belong[205],stk[205];
 bool instk[205];
-int in[205];
+int in[405];
 struct Node{
     int fro,to,nxt;
-}edge[10005];
+}edge[30005];
 void tarjan(int u){
     dfn[u]=low[u]=++timer;
     stk[++top]=u;
@@ -38,21 +38,22 @@ int main(){
     cin.tie(0),cout.tie(0);
     cin>>n;
     int cnt=1;
+    int v;
     for(int i=1;i<=n;i++){
-        int v;
-        cin>>v;
-        if(v==0) break;
-        edge[cnt].fro=i,edge[cnt].to=v;
-        edge[cnt].nxt=head[i];
-        head[i]=cnt;
-        cnt++;
+        while(cin>>v){
+            if(v==0) break;
+            edge[cnt].fro=i,edge[cnt].to=v;
+            edge[cnt].nxt=head[i];
+            head[i]=cnt;
+            cnt++;
+        }
     }
     for(int i=1;i<=n;i++){
         if(dfn[i]==0) tarjan(i);
     }
     for(int i=1;i<cnt;i++){
-        int u=edge[cnt].fro;
-        int v=edge[cnt].to;
+        int u=edge[i].fro;
+        int v=edge[i].to;
         if(belong[u]!=belong[v])
             in[belong[v]]++;
     }
