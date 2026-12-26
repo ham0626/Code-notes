@@ -31,13 +31,13 @@ int main(){
     cin>>n>>m;
     for(int i=1;i<=n;i++) cin>>att[i].id>>att[i].gra;
     mergesort(att,1,n);
-    double r=m*1.5;//排名
+    int k=(int)(m*1.5);
+    cout<<att[n-k+1].gra<<" ";
     int num=0;
     for(int i=n;i>=1;i--){
-        num++;
-        if((double)num>r) break;
+        if(att[i].gra>=att[n-k+1].gra) num++;
     }
-    cout<<att[n-num+1].gra<<" "<<num<<'\n';
+    cout<<num<<'\n';
     for(int i=n;i>=n-num+1;i--){
         cout<<att[i].id<<" "<<att[i].gra<<'\n';
     }
